@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogs | Megha Johari</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">Megha Johari</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="admits.html">Admits</a>
+        <a href="blogs.html" class="active">Blogs</a>
+        <a href="contact.html">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Blogs & Insights</h1>
+      <p class="lead">Share updates, tips, and guidance for students. Add new blog posts using the quick form below.</p>
+
+      <section class="blog-editor">
+        <h2>Add a Blog</h2>
+        <form id="blog-form">
+          <label>
+            Title
+            <input type="text" id="blog-title" required />
+          </label>
+          <label>
+            Category
+            <input type="text" id="blog-category" placeholder="Visa Tips, Scholarships, etc." required />
+          </label>
+          <label>
+            Author
+            <input type="text" id="blog-author" value="Megha Johari" required />
+          </label>
+          <label>
+            Summary
+            <textarea id="blog-summary" rows="4" required></textarea>
+          </label>
+          <button class="btn" type="submit">Publish Blog</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Published Blogs</h2>
+        <div id="blog-list" class="blog-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Megha Johari. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="blogs.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
