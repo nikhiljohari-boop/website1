@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admits | Megha Johari</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">Megha Johari</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="admits.html" class="active">Admits</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Recent Student Admits</h1>
+      <p class="lead">A snapshot of student success stories across leading universities and programs.</p>
+
+      <div class="admit-grid">
+        <article class="admit-card">
+          <h3>Riya S.</h3>
+          <p><strong>Program:</strong> MSc Data Science</p>
+          <p><strong>University:</strong> University of Manchester, UK</p>
+          <p><strong>Intake:</strong> Fall 2025</p>
+        </article>
+        <article class="admit-card">
+          <h3>Aditya K.</h3>
+          <p><strong>Program:</strong> MBA</p>
+          <p><strong>University:</strong> Deakin University, Australia</p>
+          <p><strong>Intake:</strong> Spring 2025</p>
+        </article>
+        <article class="admit-card">
+          <h3>Neha T.</h3>
+          <p><strong>Program:</strong> BSc Computer Science</p>
+          <p><strong>University:</strong> University of Toronto, Canada</p>
+          <p><strong>Intake:</strong> Fall 2025</p>
+        </article>
+        <article class="admit-card">
+          <h3>Rahul M.</h3>
+          <p><strong>Program:</strong> MSc Finance</p>
+          <p><strong>University:</strong> University College Dublin, Ireland</p>
+          <p><strong>Intake:</strong> Fall 2024</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Megha Johari. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

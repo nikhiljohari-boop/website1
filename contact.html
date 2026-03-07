@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Me | Megha Johari</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">Megha Johari</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="admits.html">Admits</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html" class="active">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container split">
+      <section>
+        <h1>Contact Me</h1>
+        <p class="lead">Ready to plan your study journey? Send your details and I will connect with you shortly.</p>
+        <p><strong>Email:</strong> hello@meghajohari.com</p>
+        <p><strong>Phone:</strong> +91 98XXX XXXXX</p>
+        <p><strong>Location:</strong> India (Online consultations worldwide)</p>
+      </section>
+
+      <section class="contact-card">
+        <h2>Enquiry Form</h2>
+        <form>
+          <label>
+            Full Name
+            <input type="text" required />
+          </label>
+          <label>
+            Email Address
+            <input type="email" required />
+          </label>
+          <label>
+            Interested Destination
+            <input type="text" placeholder="USA, UK, Canada, Australia..." required />
+          </label>
+          <label>
+            Message
+            <textarea rows="4" required></textarea>
+          </label>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Megha Johari. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
