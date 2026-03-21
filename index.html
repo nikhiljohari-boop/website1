@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Kitchen Booking Demo</title>
+  <style>
+    :root {
+      --bg: #f3f6ff;
+      --card: #ffffff;
+      --primary: #274cdd;
+      --text: #1f2a44;
+      --muted: #667085;
+      --ok: #067647;
+      --warn: #b54708;
+      --border: #d0d5dd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(150deg, #eef3ff, #f9fbff 45%, #f0fff7);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(16, 24, 40, 0.08);
+      padding: 20px;
+      border: 1px solid rgba(39, 76, 221, 0.1);
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.8rem; }
+    h2 { margin: 0 0 14px; font-size: 1.2rem; }
+    p.small { color: var(--muted); margin-top: 0; }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    label { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+
+    input, select, button {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus { outline: 2px solid rgba(39, 76, 221, 0.2); border-color: var(--primary); }
+
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      border: none;
+      color: white;
+      font-weight: 600;
+      transition: transform 0.12s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button.secondary { background: #101828; }
+
+    .row { display: flex; gap: 10px; align-items: end; }
+    .hidden { display: none; }
+
+    .status {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .status.ok { background: #ecfdf3; color: var(--ok); border: 1px solid #abefc6; }
+    .status.warn { background: #fffaeb; color: var(--warn); border: 1px solid #fedf89; }
+
+    .receipt {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+    }
+
+    .receipt img {
+      width: 180px;
+      height: 180px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #eef4ff;
+      color: #1849a9;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-right: 6px;
+    }
+
+    #smsLog {
+      background: #0b1221;
+      color: #cbf4c9;
+      padding: 12px;
+      border-radius: 10px;
+      min-height: 80px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 760px) {
+      .receipt { grid-template-columns: 1fr; }
+      .receipt img { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Community Kitchen Meal Booking</h1>
+      <p class="small">Student demo project with dummy OTP login, monthly scheduling, QR receipt and SMS confirmation.</p>
+      <div id="authSection">
+        <h2>1) Register/Login with Phone + OTP</h2>
+        <div class="row">
+          <div style="flex: 1;">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" placeholder="10-digit number" maxlength="10" />
+          </div>
+          <div style="flex: 1;">
+            <label for="otp">Enter OTP</label>
+            <input id="otp" type="text" placeholder="6-digit OTP" maxlength="6" />
+          </div>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <button id="sendOtpBtn" type="button">Send OTP</button>
+          <button id="verifyOtpBtn" class="secondary" type="button">Verify & Continue</button>
+        </div>
+        <div id="authStatus" class="status hidden"></div>
+      </div>
+    </section>
+
+    <section id="bookingSection" class="card hidden">
+      <h2>2) Book Meal (Single Day or Full Month)</h2>
+      <div class="grid">
+        <div>
+          <label for="venue">Venue</label>
+          <select id="venue"></select>
+        </div>
+        <div>
+          <label for="mealType">Meal Type</label>
+          <select id="mealType"></select>
+        </div>
+        <div>
+          <label for="mealTime">Meal Time</label>
+          <select id="mealTime">
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+          </select>
+        </div>
+        <div>
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="Pickup">Pickup</option>
+            <option value="Delivery">Delivery</option>
+          </select>
+        </div>
+        <div>
+          <label for="quantity">Meals Per Day</label>
+          <input id="quantity" type="number" min="1" value="1" />
+        </div>
+        <div>
+          <label for="date">Booking Date (for single day)</label>
+          <input id="date" type="date" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 10px; align-items: center;">
+        <label style="display: flex; align-items: center; gap: 8px; margin: 0;">
+          <input id="fullMonth" type="checkbox" style="width: auto;" />
+          Schedule for full month
+        </label>
+        <div id="monthWrap" class="hidden" style="flex: 1;">
+          <label for="month" style="margin: 0 0 4px;">Month</label>
+          <input id="month" type="month" />
+        </div>
+      </div>
+
+      <button id="bookBtn" type="button" style="margin-top: 14px;">Book Meal</button>
+      <div id="bookStatus" class="status hidden"></div>
+    </section>
+
+    <section id="receiptSection" class="card hidden">
+      <h2>3) Booking Receipt</h2>
+      <div class="receipt">
+        <img id="qrImage" alt="Booking QR code" />
+        <div>
+          <div id="receiptPills"></div>
+          <p id="amountLine" style="font-size: 1.2rem; font-weight: 700; margin: 6px 0;"></p>
+          <p id="detailLine" class="small"></p>
+          <p><strong>Collection Time:</strong> <span id="collectionTime"></span></p>
+          <p><strong>Venue Address:</strong> <span id="venueAddress"></span></p>
+        </div>
+      </div>
+      <h3 style="margin-bottom: 8px;">SMS Log (Dummy)</h3>
+      <div id="smsLog"></div>
+    </section>
+  </main>
+
+  <script>
+    const venues = {
+      A: { name: "Venue A", address: "12 College Road, Block A" },
+      B: { name: "Venue B", address: "27 River Street, Block B" },
+      C: { name: "Venue C", address: "88 Market Lane, Block C" }
+    };
+
+    const mealTypes = {
+      "veg-full": 30,
+      "khichdi": 20,
+      "non-veg": 40
+    };
+
+    let generatedOtp = null;
+    let loggedInPhone = null;
+
+    const venueEl = document.getElementById("venue");
+    const mealTypeEl = document.getElementById("mealType");
+    const fullMonthEl = document.getElementById("fullMonth");
+    const monthWrap = document.getElementById("monthWrap");
+
+    Object.entries(venues).forEach(([key, data]) => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = `${data.name}`;
+      venueEl.appendChild(opt);
+    });
+
+    Object.entries(mealTypes).forEach(([type, price]) => {
+      const opt = document.createElement("option");
+      opt.value = type;
+      opt.textContent = `${type} - ₹${price}`;
+      mealTypeEl.appendChild(opt);
+    });
+
+    const authStatus = document.getElementById("authStatus");
+    const bookStatus = document.getElementById("bookStatus");
+
+    function showStatus(element, message, kind = "ok") {
+      element.textContent = message;
+      element.className = `status ${kind}`;
+    }
+
+    function getDaysInMonth(monthInput) {
+      const [y, m] = monthInput.split("-").map(Number);
+      if (!y || !m) return 0;
+      return new Date(y, m, 0).getDate();
+    }
+
+    function getCollectionTime(mealTime, mode) {
+      if (mealTime === "Lunch") {
+        return mode === "Pickup" ? "12:30 PM - 1:00 PM" : "1:00 PM - 2:00 PM";
+      }
+      return mode === "Pickup" ? "7:00 PM - 7:30 PM" : "7:30 PM - 8:30 PM";
+    }
+
+    document.getElementById("sendOtpBtn").addEventListener("click", () => {
+      const phone = document.getElementById("phone").value.trim();
+      if (!/^\d{10}$/.test(phone)) {
+        return showStatus(authStatus, "Please enter a valid 10-digit phone number.", "warn");
+      }
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      showStatus(authStatus, `OTP sent to +91-${phone}. (Demo OTP: ${generatedOtp})`, "ok");
+    });
+
+    document.getElementById("verifyOtpBtn").addEventListener("click", () => {
+      const phone = document.getElementById("phone").value.trim();
+      const otp = document.getElementById("otp").value.trim();
+      if (!generatedOtp) return showStatus(authStatus, "Please generate OTP first.", "warn");
+      if (otp !== generatedOtp) return showStatus(authStatus, "Invalid OTP. Try again.", "warn");
+      loggedInPhone = phone;
+      showStatus(authStatus, `Phone +91-${phone} verified successfully.`, "ok");
+      document.getElementById("bookingSection").classList.remove("hidden");
+    });
+
+    fullMonthEl.addEventListener("change", (e) => {
+      monthWrap.classList.toggle("hidden", !e.target.checked);
+    });
+
+    document.getElementById("bookBtn").addEventListener("click", () => {
+      if (!loggedInPhone) {
+        return showStatus(bookStatus, "Login first with phone + OTP.", "warn");
+      }
+
+      const venueKey = venueEl.value;
+      const mealType = mealTypeEl.value;
+      const mealTime = document.getElementById("mealTime").value;
+      const mode = document.getElementById("mode").value;
+      const quantity = Number(document.getElementById("quantity").value);
+      const date = document.getElementById("date").value;
+      const fullMonth = fullMonthEl.checked;
+      const month = document.getElementById("month").value;
+
+      if (!quantity || quantity < 1) return showStatus(bookStatus, "Quantity must be at least 1.", "warn");
+      if (!fullMonth && !date) return showStatus(bookStatus, "Please choose a booking date.", "warn");
+      if (fullMonth && !month) return showStatus(bookStatus, "Please choose month for full-month schedule.", "warn");
+
+      const daysCount = fullMonth ? getDaysInMonth(month) : 1;
+      const totalMeals = quantity * daysCount;
+      const mealRate = mealTypes[mealType];
+      const mealAmount = totalMeals * mealRate;
+
+      const deliveryApplicable = mode === "Delivery" && quantity > 10;
+      const deliveryChargePerDay = deliveryApplicable ? 150 : 0;
+      const deliveryTotal = deliveryChargePerDay * daysCount;
+      const totalAmount = mealAmount + deliveryTotal;
+
+      const bookingDateText = fullMonth ? `Full Month (${month})` : date;
+      const venue = venues[venueKey];
+      const collectionTime = getCollectionTime(mealTime, mode);
+
+      const payload = {
+        phone: loggedInPhone,
+        venue: venue.name,
+        mealType,
+        mealTime,
+        mode,
+        quantityPerDay: quantity,
+        daysCount,
+        totalMeals,
+        totalAmount,
+        bookingDateText,
+        collectionTime
+      };
+
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(JSON.stringify(payload))}`;
+      document.getElementById("qrImage").src = qrUrl;
+
+      document.getElementById("receiptPills").innerHTML = `
+        <span class="pill">${venue.name}</span>
+        <span class="pill">${mealType}</span>
+        <span class="pill">${mealTime}</span>
+        <span class="pill">${mode}</span>
+      `;
+
+      document.getElementById("amountLine").textContent = `Total Amount: ₹${totalAmount}`;
+      document.getElementById("detailLine").textContent =
+        `${totalMeals} meals × ₹${mealRate} + Delivery ₹${deliveryTotal} (${daysCount} day${daysCount > 1 ? "s" : ""})`;
+      document.getElementById("collectionTime").textContent = collectionTime;
+      document.getElementById("venueAddress").textContent = venue.address;
+
+      const smsText = `[SMS to +91-${loggedInPhone}]\nMeal booked successfully.\nVenue: ${venue.name}, ${venue.address}\nTime: ${mealTime} (${collectionTime})\nMode: ${mode}\nQty/day: ${quantity} | Days: ${daysCount}\nTotal: ₹${totalAmount}`;
+      document.getElementById("smsLog").textContent = smsText;
+
+      document.getElementById("receiptSection").classList.remove("hidden");
+      showStatus(bookStatus, "Booking complete! QR + amount generated and SMS sent (dummy).", "ok");
+    });
+  </script>
+</body>
+</html>
