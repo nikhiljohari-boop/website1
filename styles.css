@@ -1,0 +1,263 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #13223b;
+  --muted: #4a5c7a;
+  --primary: #1c4ed8;
+  --primary-soft: #e8efff;
+  --accent: #00a885;
+  --border: #d9e2f2;
+  --dark-card: #152542;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.hero {
+  background: radial-gradient(circle at 10% 10%, #2d68ff 0%, #17357a 45%, #101b34 100%);
+  color: #fff;
+  padding-bottom: 3rem;
+}
+
+.top-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-nav .brand {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.top-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.top-nav a {
+  color: #cfdcff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.2rem 0;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  margin: 0.9rem 0;
+  max-width: 900px;
+}
+
+.subtitle {
+  max-width: 860px;
+  color: #e5ecff;
+}
+
+.hero-cta {
+  margin-top: 1.4rem;
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.hero-cta button {
+  background: #fff;
+  color: #183a8a;
+  border: 0;
+  border-radius: 0.55rem;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+.hero-cta a {
+  color: #e5ecff;
+  font-weight: 600;
+}
+
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.2rem 1.2rem;
+}
+
+.section h2 {
+  margin-top: 0;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+}
+
+.tinted {
+  background: #ecf2ff;
+  border-radius: 1rem;
+  margin-top: 0.8rem;
+}
+
+.grid.four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+
+.card h3 {
+  margin: 0 0 0.45rem;
+}
+
+.card.dark {
+  background: var(--dark-card);
+  color: #e7efff;
+  border: 0;
+}
+
+.platform-layout,
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stack {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+
+.stack ul,
+.club ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.mode-switch {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+
+.tabs {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tab {
+  border: 0;
+  padding: 0.5rem 0.85rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-panel {
+  margin-top: 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--primary-soft);
+  padding: 0.9rem;
+  color: #183a8a;
+}
+
+.pill-row {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill-row span {
+  font-size: 0.85rem;
+  background: #eef3ff;
+  border: 1px solid #d4e0ff;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+
+.club {
+  background: #effcf9;
+  border: 1px solid #c6efe6;
+  border-radius: 0.85rem;
+  padding: 1rem;
+}
+
+.roadmap ol {
+  padding-left: 1.1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .platform-layout,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .top-nav ul {
+    flex-wrap: wrap;
+  }
+
+  .grid.four {
+    grid-template-columns: 1fr;
+  }
+}
